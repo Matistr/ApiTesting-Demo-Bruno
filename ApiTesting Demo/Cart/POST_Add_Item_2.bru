@@ -1,0 +1,59 @@
+meta {
+  name: POST_Add_Item_2
+  type: http
+  seq: 5
+}
+
+post {
+  url: https://simple-grocery-store-api.click/carts/{{cartId}}/items
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+     "productId": 1710
+  }
+}
+
+script:pre-request {
+  // Verificar que el cartId esté disponible
+  let cartId = bru.getVar('cartId');
+  
+  // Si no está en variables de colección, intentar obtenerlo del entorno
+  if (!cartId) {
+    cartId = bru.getEnvVar('cartId');
+  }
+  
+  console.log('Cart ID disponible para agregar segundo item:', cartId);
+  
+  if (!cartId) {
+    throw new Error('cartId no está disponible. Ejecuta primero POST_Create_Cart.');
+  }
+  
+  // Asegurar que el cartId esté disponible en ambos lugares
+  bru.setVar('cartId', cartId);
+  bru.setEnvVar('cartId', cartId);
+  
+  console.log('Agregando producto 1710 al carrito:', cartId);
+}
+
+script:post-response {
+  // Confirmar que el segundo item fue agregado exitosamente
+  console.log('Segundo item agregado exitosamente al carrito:', bru.getVar('cartId'));
+  console.log('Response:', res.body);
+  
+  // Guardar el itemId del segundo producto
+  if (res.body && res.body.itemId) {
+    bru.setVar('itemId2', res.body.itemId);
+    console.log('Item ID 2 guardado:', res.body.itemId);
+  }
+}
+
+settings {
+  encodeUrl: true
+}

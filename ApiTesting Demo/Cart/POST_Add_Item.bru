@@ -1,0 +1,44 @@
+meta {
+  name: POST_Add_Item
+  type: http
+  seq: 4
+}
+
+post {
+  url: https://simple-grocery-store-api.click/carts/{{cartId}}/items
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+     "productId": {{productId1}}
+  }
+}
+
+script:pre-request {
+  // Verificar que el cartId esté disponible
+  const cartId = bru.getVar('cartId');
+  console.log('Cart ID disponible para agregar item:', cartId);
+  
+  if (!cartId) {
+    throw new Error('cartId no está disponible. Ejecuta primero POST_Create_Cart.');
+  }
+  
+  // Asegurar que el cartId esté disponible globalmente
+  bru.setEnvVar('cartId', cartId);
+}
+
+script:post-response {
+  // Confirmar que el item fue agregado exitosamente
+  console.log('Item agregado exitosamente al carrito:', bru.getVar('cartId'));
+  console.log('Response:', res.body);
+}
+
+settings {
+  encodeUrl: true
+}

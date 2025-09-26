@@ -1,0 +1,15 @@
+meta {
+  name: GET_a_Cart
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://simple-grocery-store-api.click/carts/{{cartId}}
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+}

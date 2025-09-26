@@ -1,0 +1,22 @@
+meta {
+  name: PUT_Replace_Item
+  type: http
+  seq: 6
+}
+
+put {
+  url: https://simple-grocery-store-api.click/carts/{{cartId}}/items/404742709
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "productId": "1710",
+    "quantity": 2
+  }
+}
+
+settings {
+  encodeUrl: true
+}

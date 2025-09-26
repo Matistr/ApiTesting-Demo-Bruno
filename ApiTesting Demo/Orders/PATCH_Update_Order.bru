@@ -1,0 +1,41 @@
+meta {
+  name: PATCH_Update_Order
+  type: http
+  seq: 4
+}
+
+patch {
+  url: https://simple-grocery-store-api.click/orders/tR8XGZsXaj6pHcIEvKO52
+  body: json
+  auth: bearer
+}
+
+params:query {
+  ~category: meat-seafood
+  ~available: false
+}
+
+headers {
+  trackid: {{trackId}}
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "customerName": "Cesar Martinez",
+    "comment": "Esta es mi primera Orden modificada"
+  }
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid');
+  
+  bru.setVar('trackId', uuidv4());
+}
+
+settings {
+  encodeUrl: true
+}

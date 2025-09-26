@@ -1,0 +1,94 @@
+meta {
+  name: GET_All_Products
+  type: http
+  seq: 1
+}
+
+get {
+  url: https://simple-grocery-store-api.click/products?results=20&category=meat-seafood
+  body: none
+  auth: inherit
+}
+
+params:query {
+  results: 20
+  category: meat-seafood
+  ~available: false
+}
+
+vars:post-response {
+  productId: res.body[0].id
+}
+
+assert {
+  req.method: contains GET
+  res.body[0].id: eq 1225
+  res.status: eq 200
+}
+
+script:post-response {
+  const randomIndex = Math.floor(Math.random() * res.body.length);
+    bru.setVar("productId1", res.body[randomIndex].id);
+}
+
+tests {
+  
+  // Assertion 1
+  test('Status Code 200', () =>{
+    expect(res.status).to.equal(200)
+  })
+  
+  // Assertion 2
+  test('Producto 1710 Encontrado', () => {
+    const productos = res.body;
+    
+    // 1. Validar que la respuesta sea un array.
+    if (!Array.isArray(productos)) {
+      throw new Error('La respuesta no es un array válido.');
+    }
+    
+    // 2. Buscar el producto con el ID 1710.
+    const productoEncontrado = productos.find(p => p.id === 1710);
+    
+    // 3. Validar si el producto fue encontrado.
+    // Esta es la parte crucial: el 'if' se ejecuta primero para evitar el error 'undefined'.
+    if (productoEncontrado === undefined) {
+      throw new Error('El producto con el ID 1710 no existe en la respuesta.');
+    }
+  
+    // 4. Si llegamos aquí, el producto existe, y podemos hacer el 'expect'.
+    // Esta línea es opcional si ya usaste el 'if' para validar la existencia.
+    expect(productoEncontrado.id).to.equal(1710);
+  });
+  
+  // Assertion 3
+  test('Producto 1711 No Encontrado', () => {
+    const productos = res.body;
+    
+    // 1. Validar que la respuesta sea un array.
+    if (!Array.isArray(productos)) {
+      throw new Error('La respuesta no es un array válido.');
+    }
+    
+    // 2. Buscar el producto con el ID 1710.
+    const productoEncontrado = productos.find(p => p.id === 1711);
+    
+    // 3. Validar si el producto fue encontrado.
+    // Esta es la parte crucial: el 'if' se ejecuta primero para evitar el error 'undefined'.
+    if (productoEncontrado === undefined) {
+      throw new Error('El producto con el ID 1711 no existe en la respuesta.');
+    }else{
+      expect(productoEncontrado.id).to.equal(1711);
+    }
+  });
+  
+  
+  
+  
+  
+  
+}
+
+settings {
+  encodeUrl: true
+}

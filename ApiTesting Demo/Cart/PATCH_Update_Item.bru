@@ -1,0 +1,21 @@
+meta {
+  name: PATCH_Update_Item
+  type: http
+  seq: 5
+}
+
+patch {
+  url: https://simple-grocery-store-api.click/carts/{{cartId}}/items/69642399
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "quantity": 2
+  }
+}
+
+settings {
+  encodeUrl: true
+}

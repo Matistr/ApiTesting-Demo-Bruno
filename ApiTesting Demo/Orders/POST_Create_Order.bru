@@ -1,0 +1,54 @@
+meta {
+  name: POST_Create_Order
+  type: http
+  seq: 3
+}
+
+post {
+  url: https://simple-grocery-store-api.click/orders/
+  body: json
+  auth: bearer
+}
+
+params:query {
+  ~category: meat-seafood
+  ~available: false
+}
+
+headers {
+  trackid: {{trackId}}
+}
+
+auth:bearer {
+  token: {{accessToken}}
+}
+
+body:json {
+  {
+    "cartId": "{{cartId}}",
+    "customerName": "Cesar De Martinez",
+    "comment": "Esta es mi primera Orden"
+  }
+}
+
+vars:post-response {
+  orderId: res.body.orderId
+}
+
+script:pre-request {
+  const { v4: uuidv4 } = require('uuid');
+  
+  bru.setVar('trackId', uuidv4());
+  
+  // Verificar que el cartId esté disponible
+  const cartId = bru.getVar('cartId');
+  console.log('Cart ID disponible para orden:', cartId);
+  
+  if (!cartId) {
+    throw new Error('cartId no está disponible. Ejecuta primero POST_Create_Cart.');
+  }
+}
+
+settings {
+  encodeUrl: true
+}
